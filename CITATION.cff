@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use BW-TWIN-PRISM or this benchmark in your research, please cite it as below."
+title: "BW-TWIN-PRISM: Square-Root Unscented Filtering with Huber-IRLS Fusion, Whitened GLR/CUSUM Fault Isolation, and Causal Conformal Uncertainty Tubes Across Six Nonlinear Digital-Twin Domains"
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: "BespokeWorks AI Ltd"
+date-released: 2026-12-26
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/c1theo/BW-TWIN-PRISM"
+url: "https://bespokeworks.ai"

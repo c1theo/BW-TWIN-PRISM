@@ -1,0 +1,877 @@
+{
+  "engine": "BW-TWIN-PRISM (Canonical 6-Domain Nonlinear Digital-Twin State Estimation & Fault Isolation Benchmark)",
+  "domains": [
+    "CartPole_PartialObs",
+    "LithiumIon_Battery_SOC_RC",
+    "Quadrotor_Attitude_IMU_Mag",
+    "Turbofan_GasPath_Health",
+    "CSTR_Thermal_SensorFault",
+    "PowerGrid_Sync_PLL"
+  ],
+  "regimes": [
+    "nominal_gaussian",
+    "impulsive_glitches",
+    "abrupt_sensor_fault"
+  ],
+  "n_episodes_per_estimator": 360,
+  "n_cal_episodes": 90,
+  "n_total_runs": 2520,
+  "T_steps": 100,
+  "total_wall_sec": 500.24,
+  "calibration_params": {
+    "CartPole_PartialObs": {
+      "q_conf": 1.64793,
+      "cusum_thresh": 5.2
+    },
+    "LithiumIon_Battery_SOC_RC": {
+      "q_conf": 1.71409,
+      "cusum_thresh": 5.2
+    },
+    "Quadrotor_Attitude_IMU_Mag": {
+      "q_conf": 1.72051,
+      "cusum_thresh": 5.2
+    },
+    "Turbofan_GasPath_Health": {
+      "q_conf": 1.63825,
+      "cusum_thresh": 5.2
+    },
+    "CSTR_Thermal_SensorFault": {
+      "q_conf": 1.55125,
+      "cusum_thresh": 5.2
+    },
+    "PowerGrid_Sync_PLL": {
+      "q_conf": 1.61998,
+      "cusum_thresh": 5.2
+    }
+  },
+  "macro_6domain": {
+    "BW_TWIN_PRISM": {
+      "macro_mean_norm_rmse": 0.06423,
+      "pooled_median_norm_rmse": 0.05931,
+      "p95_outlier_fault_rmse": 0.10178,
+      "cov90_pct": 90.89,
+      "mean_width90": 0.1862,
+      "fault_auroc": 0.99509,
+      "mean_det_delay": 1.183,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 0.0,
+      "mean_wall_sec": 0.6358
+    },
+    "EKF": {
+      "macro_mean_norm_rmse": 0.14637,
+      "pooled_median_norm_rmse": 0.10168,
+      "p95_outlier_fault_rmse": 0.50687,
+      "cov90_pct": 72.36,
+      "mean_width90": 0.16913,
+      "fault_auroc": 0.85875,
+      "mean_det_delay": 0.0,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 0.046,
+      "mean_wall_sec": 0.3096
+    },
+    "Standard_UKF": {
+      "macro_mean_norm_rmse": 0.14646,
+      "pooled_median_norm_rmse": 0.10169,
+      "p95_outlier_fault_rmse": 0.51805,
+      "cov90_pct": 72.35,
+      "mean_width90": 0.16926,
+      "fault_auroc": 0.89886,
+      "mean_det_delay": 1.25,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 0.0,
+      "mean_wall_sec": 0.4811
+    },
+    "ParticleFilter_SIR": {
+      "macro_mean_norm_rmse": 0.12385,
+      "pooled_median_norm_rmse": 0.09706,
+      "p95_outlier_fault_rmse": 0.33095,
+      "cov90_pct": 65.25,
+      "mean_width90": 0.1417,
+      "fault_auroc": 0.90302,
+      "mean_det_delay": 0.0,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 0.139,
+      "mean_wall_sec": 0.3322
+    },
+    "MovingHorizon_MHE_L2": {
+      "macro_mean_norm_rmse": 0.1371,
+      "pooled_median_norm_rmse": 0.10448,
+      "p95_outlier_fault_rmse": 0.42903,
+      "cov90_pct": 68.16,
+      "mean_width90": 0.15393,
+      "fault_auroc": 0.88482,
+      "mean_det_delay": 0.0,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 3.403,
+      "mean_wall_sec": 3.1793
+    },
+    "Abl_NoRobustHuber": {
+      "macro_mean_norm_rmse": 0.07879,
+      "pooled_median_norm_rmse": 0.07308,
+      "p95_outlier_fault_rmse": 0.14837,
+      "cov90_pct": 81.77,
+      "mean_width90": 0.17313,
+      "fault_auroc": 0.995,
+      "mean_det_delay": 1.25,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 0.0,
+      "mean_wall_sec": 0.4983
+    },
+    "Abl_NoFaultIsolation": {
+      "macro_mean_norm_rmse": 0.0804,
+      "pooled_median_norm_rmse": 0.06643,
+      "p95_outlier_fault_rmse": 0.21961,
+      "cov90_pct": 85.05,
+      "mean_width90": 0.1717,
+      "fault_auroc": 0.96231,
+      "mean_det_delay": 1.183,
+      "fault_detect_rate_pct": 100.0,
+      "nom_far_pct": 0.0,
+      "mean_wall_sec": 0.6191
+    }
+  },
+  "by_regime": {
+    "nominal_gaussian": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.05919,
+        "p95_norm_rmse": 0.0909,
+        "cov90_pct": 89.73,
+        "mean_width90": 0.1694
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.05916,
+        "p95_norm_rmse": 0.09058,
+        "cov90_pct": 89.69,
+        "mean_width90": 0.16907
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.05914,
+        "p95_norm_rmse": 0.09061,
+        "cov90_pct": 89.68,
+        "mean_width90": 0.16911
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.06715,
+        "p95_norm_rmse": 0.0998,
+        "cov90_pct": 84.81,
+        "mean_width90": 0.15821
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.06737,
+        "p95_norm_rmse": 0.11263,
+        "cov90_pct": 82.78,
+        "mean_width90": 0.15392
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.05914,
+        "p95_norm_rmse": 0.09061,
+        "cov90_pct": 89.68,
+        "mean_width90": 0.16911
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.05919,
+        "p95_norm_rmse": 0.0909,
+        "cov90_pct": 89.69,
+        "mean_width90": 0.16934
+      }
+    },
+    "impulsive_glitches": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.07072,
+        "p95_norm_rmse": 0.15356,
+        "cov90_pct": 92.3,
+        "mean_width90": 0.20192
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.10745,
+        "p95_norm_rmse": 0.15496,
+        "cov90_pct": 68.36,
+        "mean_width90": 0.16908
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.10743,
+        "p95_norm_rmse": 0.15492,
+        "cov90_pct": 68.39,
+        "mean_width90": 0.16916
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.10021,
+        "p95_norm_rmse": 0.14333,
+        "cov90_pct": 57.58,
+        "mean_width90": 0.12799
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.10842,
+        "p95_norm_rmse": 0.16656,
+        "cov90_pct": 64.8,
+        "mean_width90": 0.15392
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.10933,
+        "p95_norm_rmse": 0.15683,
+        "cov90_pct": 68.2,
+        "mean_width90": 0.17257
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.06713,
+        "p95_norm_rmse": 0.10225,
+        "cov90_pct": 88.6,
+        "mean_width90": 0.1722
+      }
+    },
+    "abrupt_sensor_fault": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.06279,
+        "p95_norm_rmse": 0.0896,
+        "cov90_pct": 90.65,
+        "mean_width90": 0.18729
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.27251,
+        "p95_norm_rmse": 0.59114,
+        "cov90_pct": 59.02,
+        "mean_width90": 0.16924
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.2728,
+        "p95_norm_rmse": 0.59113,
+        "cov90_pct": 58.98,
+        "mean_width90": 0.1695
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.2042,
+        "p95_norm_rmse": 0.3705,
+        "cov90_pct": 53.37,
+        "mean_width90": 0.1389
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.23551,
+        "p95_norm_rmse": 0.49825,
+        "cov90_pct": 56.89,
+        "mean_width90": 0.15396
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.06789,
+        "p95_norm_rmse": 0.09886,
+        "cov90_pct": 87.41,
+        "mean_width90": 0.17771
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.11489,
+        "p95_norm_rmse": 0.23845,
+        "cov90_pct": 76.86,
+        "mean_width90": 0.17355
+      }
+    }
+  },
+  "by_domain": {
+    "CartPole_PartialObs": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.06482,
+        "median_norm_rmse": 0.06183,
+        "p95_outlier_fault_rmse": 0.08315,
+        "nom_rmse": 0.06086,
+        "glitch_rmse": 0.06541,
+        "fault_rmse": 0.06819,
+        "cov90_pct": 91.14,
+        "mean_width90": 0.19391,
+        "fault_auroc": 0.99997,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.17605,
+        "median_norm_rmse": 0.09852,
+        "p95_outlier_fault_rmse": 0.71546,
+        "nom_rmse": 0.06088,
+        "glitch_rmse": 0.10198,
+        "fault_rmse": 0.36529,
+        "cov90_pct": 69.77,
+        "mean_width90": 0.17659,
+        "fault_auroc": 0.86586,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.05
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.17604,
+        "median_norm_rmse": 0.09881,
+        "p95_outlier_fault_rmse": 0.71546,
+        "nom_rmse": 0.06089,
+        "glitch_rmse": 0.10196,
+        "fault_rmse": 0.36528,
+        "cov90_pct": 69.77,
+        "mean_width90": 0.17659,
+        "fault_auroc": 0.88061,
+        "mean_det_delay": 1.15,
+        "nom_far_pct": 0.0
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.13483,
+        "median_norm_rmse": 0.09878,
+        "p95_outlier_fault_rmse": 0.4176,
+        "nom_rmse": 0.06799,
+        "glitch_rmse": 0.10411,
+        "fault_rmse": 0.23238,
+        "cov90_pct": 59.39,
+        "mean_width90": 0.14099,
+        "fault_auroc": 0.92979,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.067
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.16349,
+        "median_norm_rmse": 0.10306,
+        "p95_outlier_fault_rmse": 0.57656,
+        "nom_rmse": 0.07737,
+        "glitch_rmse": 0.10123,
+        "fault_rmse": 0.31187,
+        "cov90_pct": 57.9,
+        "mean_width90": 0.15045,
+        "fault_auroc": 0.92552,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 6.45
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.07909,
+        "median_norm_rmse": 0.07371,
+        "p95_outlier_fault_rmse": 0.11328,
+        "nom_rmse": 0.06089,
+        "glitch_rmse": 0.10305,
+        "fault_rmse": 0.07333,
+        "cov90_pct": 81.05,
+        "mean_width90": 0.18166,
+        "fault_auroc": 0.99992,
+        "mean_det_delay": 1.15,
+        "nom_far_pct": 0.0
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.0812,
+        "median_norm_rmse": 0.06393,
+        "p95_outlier_fault_rmse": 0.20387,
+        "nom_rmse": 0.06086,
+        "glitch_rmse": 0.06464,
+        "fault_rmse": 0.11811,
+        "cov90_pct": 84.95,
+        "mean_width90": 0.17988,
+        "fault_auroc": 0.9384,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      }
+    },
+    "LithiumIon_Battery_SOC_RC": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.07053,
+        "median_norm_rmse": 0.06558,
+        "p95_outlier_fault_rmse": 0.14393,
+        "nom_rmse": 0.06421,
+        "glitch_rmse": 0.08452,
+        "fault_rmse": 0.06285,
+        "cov90_pct": 92.56,
+        "mean_width90": 0.22153,
+        "fault_auroc": 0.99096,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.15458,
+        "median_norm_rmse": 0.10645,
+        "p95_outlier_fault_rmse": 0.34967,
+        "nom_rmse": 0.06421,
+        "glitch_rmse": 0.11104,
+        "fault_rmse": 0.28849,
+        "cov90_pct": 72.16,
+        "mean_width90": 0.19229,
+        "fault_auroc": 0.84228,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.067
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.15456,
+        "median_norm_rmse": 0.10647,
+        "p95_outlier_fault_rmse": 0.34967,
+        "nom_rmse": 0.06422,
+        "glitch_rmse": 0.11105,
+        "fault_rmse": 0.28843,
+        "cov90_pct": 72.17,
+        "mean_width90": 0.19252,
+        "fault_auroc": 0.87233,
+        "mean_det_delay": 1.15,
+        "nom_far_pct": 0.0
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.14182,
+        "median_norm_rmse": 0.09901,
+        "p95_outlier_fault_rmse": 0.33295,
+        "nom_rmse": 0.06983,
+        "glitch_rmse": 0.10344,
+        "fault_rmse": 0.2522,
+        "cov90_pct": 67.3,
+        "mean_width90": 0.16578,
+        "fault_auroc": 0.86494,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.067
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.1492,
+        "median_norm_rmse": 0.11781,
+        "p95_outlier_fault_rmse": 0.33034,
+        "nom_rmse": 0.06807,
+        "glitch_rmse": 0.12222,
+        "fault_rmse": 0.2573,
+        "cov90_pct": 69.38,
+        "mean_width90": 0.17526,
+        "fault_auroc": 0.86777,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 2.983
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.08165,
+        "median_norm_rmse": 0.07418,
+        "p95_outlier_fault_rmse": 0.1491,
+        "nom_rmse": 0.06422,
+        "glitch_rmse": 0.11405,
+        "fault_rmse": 0.06668,
+        "cov90_pct": 82.83,
+        "mean_width90": 0.19685,
+        "fault_auroc": 0.99049,
+        "mean_det_delay": 1.15,
+        "nom_far_pct": 0.0
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.08646,
+        "median_norm_rmse": 0.06843,
+        "p95_outlier_fault_rmse": 0.25546,
+        "nom_rmse": 0.06421,
+        "glitch_rmse": 0.07619,
+        "fault_rmse": 0.11898,
+        "cov90_pct": 85.81,
+        "mean_width90": 0.19473,
+        "fault_auroc": 0.96977,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      }
+    },
+    "Quadrotor_Attitude_IMU_Mag": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.04991,
+        "median_norm_rmse": 0.04294,
+        "p95_outlier_fault_rmse": 0.13922,
+        "nom_rmse": 0.03805,
+        "glitch_rmse": 0.06386,
+        "fault_rmse": 0.04783,
+        "cov90_pct": 91.86,
+        "mean_width90": 0.1479,
+        "fault_auroc": 0.99812,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.12469,
+        "median_norm_rmse": 0.09198,
+        "p95_outlier_fault_rmse": 0.33423,
+        "nom_rmse": 0.03799,
+        "glitch_rmse": 0.09324,
+        "fault_rmse": 0.24285,
+        "cov90_pct": 75.99,
+        "mean_width90": 0.12323,
+        "fault_auroc": 0.68389,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.075
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.12468,
+        "median_norm_rmse": 0.09199,
+        "p95_outlier_fault_rmse": 0.33441,
+        "nom_rmse": 0.03799,
+        "glitch_rmse": 0.09325,
+        "fault_rmse": 0.24281,
+        "cov90_pct": 76.01,
+        "mean_width90": 0.12325,
+        "fault_auroc": 0.8247,
+        "mean_det_delay": 1.1,
+        "nom_far_pct": 0.0
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.1139,
+        "median_norm_rmse": 0.07768,
+        "p95_outlier_fault_rmse": 0.25054,
+        "nom_rmse": 0.05337,
+        "glitch_rmse": 0.08256,
+        "fault_rmse": 0.20576,
+        "cov90_pct": 62.23,
+        "mean_width90": 0.09943,
+        "fault_auroc": 0.81132,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.592
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.12272,
+        "median_norm_rmse": 0.08774,
+        "p95_outlier_fault_rmse": 0.31205,
+        "nom_rmse": 0.03889,
+        "glitch_rmse": 0.08963,
+        "fault_rmse": 0.23963,
+        "cov90_pct": 74.69,
+        "mean_width90": 0.12034,
+        "fault_auroc": 0.7272,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 3.267
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.06747,
+        "median_norm_rmse": 0.05441,
+        "p95_outlier_fault_rmse": 0.12408,
+        "nom_rmse": 0.03799,
+        "glitch_rmse": 0.10018,
+        "fault_rmse": 0.06425,
+        "cov90_pct": 80.66,
+        "mean_width90": 0.13026,
+        "fault_auroc": 0.99736,
+        "mean_det_delay": 1.1,
+        "nom_far_pct": 0.0
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.09086,
+        "median_norm_rmse": 0.04468,
+        "p95_outlier_fault_rmse": 0.25709,
+        "nom_rmse": 0.03805,
+        "glitch_rmse": 0.05276,
+        "fault_rmse": 0.18176,
+        "cov90_pct": 83.87,
+        "mean_width90": 0.12564,
+        "fault_auroc": 0.91902,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      }
+    },
+    "Turbofan_GasPath_Health": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.06475,
+        "median_norm_rmse": 0.06198,
+        "p95_outlier_fault_rmse": 0.0949,
+        "nom_rmse": 0.05956,
+        "glitch_rmse": 0.06696,
+        "fault_rmse": 0.06774,
+        "cov90_pct": 90.97,
+        "mean_width90": 0.18239,
+        "fault_auroc": 0.99753,
+        "mean_det_delay": 2.1,
+        "nom_far_pct": 0.0
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.18009,
+        "median_norm_rmse": 0.11054,
+        "p95_outlier_fault_rmse": 0.58029,
+        "nom_rmse": 0.05944,
+        "glitch_rmse": 0.11921,
+        "fault_rmse": 0.36163,
+        "cov90_pct": 70.59,
+        "mean_width90": 0.16863,
+        "fault_auroc": 0.94184,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.037
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.1807,
+        "median_norm_rmse": 0.11058,
+        "p95_outlier_fault_rmse": 0.58036,
+        "nom_rmse": 0.05944,
+        "glitch_rmse": 0.11917,
+        "fault_rmse": 0.3635,
+        "cov90_pct": 70.5,
+        "mean_width90": 0.16915,
+        "fault_auroc": 0.94095,
+        "mean_det_delay": 2.1,
+        "nom_far_pct": 0.0
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.12886,
+        "median_norm_rmse": 0.09679,
+        "p95_outlier_fault_rmse": 0.36648,
+        "nom_rmse": 0.06413,
+        "glitch_rmse": 0.12077,
+        "fault_rmse": 0.20167,
+        "cov90_pct": 66.81,
+        "mean_width90": 0.14327,
+        "fault_auroc": 0.96667,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.037
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.15091,
+        "median_norm_rmse": 0.11194,
+        "p95_outlier_fault_rmse": 0.45756,
+        "nom_rmse": 0.07942,
+        "glitch_rmse": 0.11878,
+        "fault_rmse": 0.25454,
+        "cov90_pct": 65.86,
+        "mean_width90": 0.15219,
+        "fault_auroc": 0.9642,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 2.375
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.08267,
+        "median_norm_rmse": 0.07077,
+        "p95_outlier_fault_rmse": 0.15196,
+        "nom_rmse": 0.05944,
+        "glitch_rmse": 0.11847,
+        "fault_rmse": 0.0701,
+        "cov90_pct": 82.01,
+        "mean_width90": 0.17083,
+        "fault_auroc": 0.99835,
+        "mean_det_delay": 2.1,
+        "nom_far_pct": 0.0
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.07175,
+        "median_norm_rmse": 0.06467,
+        "p95_outlier_fault_rmse": 0.10358,
+        "nom_rmse": 0.05956,
+        "glitch_rmse": 0.06698,
+        "fault_rmse": 0.08871,
+        "cov90_pct": 86.7,
+        "mean_width90": 0.17128,
+        "fault_auroc": 0.99097,
+        "mean_det_delay": 2.1,
+        "nom_far_pct": 0.0
+      }
+    },
+    "CSTR_Thermal_SensorFault": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.05397,
+        "median_norm_rmse": 0.04921,
+        "p95_outlier_fault_rmse": 0.0762,
+        "nom_rmse": 0.0469,
+        "glitch_rmse": 0.06329,
+        "fault_rmse": 0.05173,
+        "cov90_pct": 88.74,
+        "mean_width90": 0.14878,
+        "fault_auroc": 0.99576,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.11972,
+        "median_norm_rmse": 0.09211,
+        "p95_outlier_fault_rmse": 0.24909,
+        "nom_rmse": 0.047,
+        "glitch_rmse": 0.10134,
+        "fault_rmse": 0.21081,
+        "cov90_pct": 70.36,
+        "mean_width90": 0.1441,
+        "fault_auroc": 0.92631,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.033
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.11969,
+        "median_norm_rmse": 0.09242,
+        "p95_outlier_fault_rmse": 0.24904,
+        "nom_rmse": 0.04692,
+        "glitch_rmse": 0.1013,
+        "fault_rmse": 0.21085,
+        "cov90_pct": 70.37,
+        "mean_width90": 0.1441,
+        "fault_auroc": 0.93616,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.09942,
+        "median_norm_rmse": 0.07844,
+        "p95_outlier_fault_rmse": 0.1942,
+        "nom_rmse": 0.05266,
+        "glitch_rmse": 0.0791,
+        "fault_rmse": 0.16649,
+        "cov90_pct": 68.1,
+        "mean_width90": 0.12901,
+        "fault_auroc": 0.94481,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.033
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.11315,
+        "median_norm_rmse": 0.09656,
+        "p95_outlier_fault_rmse": 0.23045,
+        "nom_rmse": 0.04778,
+        "glitch_rmse": 0.10289,
+        "fault_rmse": 0.18877,
+        "cov90_pct": 69.82,
+        "mean_width90": 0.14033,
+        "fault_auroc": 0.93056,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 2.717
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.06781,
+        "median_norm_rmse": 0.05468,
+        "p95_outlier_fault_rmse": 0.116,
+        "nom_rmse": 0.04692,
+        "glitch_rmse": 0.10263,
+        "fault_rmse": 0.05387,
+        "cov90_pct": 81.52,
+        "mean_width90": 0.14714,
+        "fault_auroc": 0.99574,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.0643,
+        "median_norm_rmse": 0.05397,
+        "p95_outlier_fault_rmse": 0.1294,
+        "nom_rmse": 0.0469,
+        "glitch_rmse": 0.06128,
+        "fault_rmse": 0.08472,
+        "cov90_pct": 83.31,
+        "mean_width90": 0.14681,
+        "fault_auroc": 0.97788,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      }
+    },
+    "PowerGrid_Sync_PLL": {
+      "BW_TWIN_PRISM": {
+        "mean_norm_rmse": 0.08142,
+        "median_norm_rmse": 0.07671,
+        "p95_outlier_fault_rmse": 0.11308,
+        "nom_rmse": 0.08555,
+        "glitch_rmse": 0.0803,
+        "fault_rmse": 0.07842,
+        "cov90_pct": 90.08,
+        "mean_width90": 0.2227,
+        "fault_auroc": 0.98783,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "EKF": {
+        "mean_norm_rmse": 0.1231,
+        "median_norm_rmse": 0.11088,
+        "p95_outlier_fault_rmse": 0.22266,
+        "nom_rmse": 0.08545,
+        "glitch_rmse": 0.1179,
+        "fault_rmse": 0.16596,
+        "cov90_pct": 75.26,
+        "mean_width90": 0.20994,
+        "fault_auroc": 0.8806,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.013
+      },
+      "Standard_UKF": {
+        "mean_norm_rmse": 0.12306,
+        "median_norm_rmse": 0.11084,
+        "p95_outlier_fault_rmse": 0.22265,
+        "nom_rmse": 0.0854,
+        "glitch_rmse": 0.11783,
+        "fault_rmse": 0.16595,
+        "cov90_pct": 75.26,
+        "mean_width90": 0.20994,
+        "fault_auroc": 0.92346,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "ParticleFilter_SIR": {
+        "mean_norm_rmse": 0.12429,
+        "median_norm_rmse": 0.11446,
+        "p95_outlier_fault_rmse": 0.22373,
+        "nom_rmse": 0.09489,
+        "glitch_rmse": 0.11126,
+        "fault_rmse": 0.16672,
+        "cov90_pct": 67.69,
+        "mean_width90": 0.17173,
+        "fault_auroc": 0.89019,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 0.037
+      },
+      "MovingHorizon_MHE_L2": {
+        "mean_norm_rmse": 0.12313,
+        "median_norm_rmse": 0.11004,
+        "p95_outlier_fault_rmse": 0.2145,
+        "nom_rmse": 0.09268,
+        "glitch_rmse": 0.11576,
+        "fault_rmse": 0.16095,
+        "cov90_pct": 71.28,
+        "mean_width90": 0.18503,
+        "fault_auroc": 0.88665,
+        "mean_det_delay": 0.0,
+        "nom_far_pct": 2.625
+      },
+      "Abl_NoRobustHuber": {
+        "mean_norm_rmse": 0.09402,
+        "median_norm_rmse": 0.0917,
+        "p95_outlier_fault_rmse": 0.15714,
+        "nom_rmse": 0.0854,
+        "glitch_rmse": 0.11757,
+        "fault_rmse": 0.0791,
+        "cov90_pct": 82.52,
+        "mean_width90": 0.21206,
+        "fault_auroc": 0.98786,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      },
+      "Abl_NoFaultIsolation": {
+        "mean_norm_rmse": 0.08786,
+        "median_norm_rmse": 0.07968,
+        "p95_outlier_fault_rmse": 0.1547,
+        "nom_rmse": 0.08555,
+        "glitch_rmse": 0.08096,
+        "fault_rmse": 0.09706,
+        "cov90_pct": 85.66,
+        "mean_width90": 0.21184,
+        "fault_auroc": 0.97251,
+        "mean_det_delay": 1.0,
+        "nom_far_pct": 0.0
+      }
+    }
+  },
+  "paired_wilcoxon_360_rmse": {
+    "EKF": {
+      "W": 297,
+      "T": 0,
+      "L": 63,
+      "mean_delta": -0.08214,
+      "ratio_rival_over_prism": 2.279,
+      "p_two_sided": 1.0853605670027135e-44
+    },
+    "Standard_UKF": {
+      "W": 293,
+      "T": 0,
+      "L": 67,
+      "mean_delta": -0.08222,
+      "ratio_rival_over_prism": 2.28,
+      "p_two_sided": 1.4272015391213071e-43
+    },
+    "ParticleFilter_SIR": {
+      "W": 326,
+      "T": 0,
+      "L": 34,
+      "mean_delta": -0.05962,
+      "ratio_rival_over_prism": 1.928,
+      "p_two_sided": 5.233252345159454e-51
+    },
+    "MovingHorizon_MHE_L2": {
+      "W": 330,
+      "T": 0,
+      "L": 30,
+      "mean_delta": -0.07286,
+      "ratio_rival_over_prism": 2.134,
+      "p_two_sided": 4.998826526084481e-53
+    },
+    "Abl_NoRobustHuber": {
+      "W": 276,
+      "T": 0,
+      "L": 84,
+      "mean_delta": -0.01455,
+      "ratio_rival_over_prism": 1.227,
+      "p_two_sided": 5.836339722667985e-34
+    },
+    "Abl_NoFaultIsolation": {
+      "W": 152,
+      "T": 140,
+      "L": 68,
+      "mean_delta": -0.01617,
+      "ratio_rival_over_prism": 1.252,
+      "p_two_sided": 6.277407762846158e-14
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "files": {
+    "data/twin_360_episodes.npz": {
+      "bytes": 3416601,
+      "sha256": "8b7da96dfc93c72524cfef72c489de28a0910b0fc1f56ee4169e2d2a200c1aa9"
+    },
+    "data/twin_cal_90_episodes.npz": {
+      "bytes": 854422,
+      "sha256": "1464e399d1472722e647859907f44a47e1f834614bac687521a1202bfd61c409"
+    }
+  },
+  "n_domains": 6,
+  "n_regimes": 3,
+  "n_test_episodes": 360,
+  "n_cal_episodes": 90,
+  "T_steps": 100
+}
